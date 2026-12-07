@@ -31,7 +31,7 @@ main .in{padding-block:26px 50px}
 h2{font-size:24px;font-weight:700;margin:0 0 4px;letter-spacing:.2px}
 .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
 .pick{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--acc);margin-bottom:8px}
-.pick summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px}
+.pick summary{list-style:none;cursor:pointer;display:block;padding:0;-webkit-tap-highlight-color:transparent}
 .pick summary::-webkit-details-marker{display:none}
 .t{font:600 15px "Fira Sans Condensed",sans-serif;color:var(--mut)}
 .who{min-width:0}.who b{font-size:17px}.who .g{display:block;font-size:13.5px;color:var(--mut)}
@@ -74,11 +74,31 @@ td.lg{white-space:normal;text-align:left;min-width:230px}
 .rules{font-size:15.5px;max-width:64ch}.rules p{margin:0 0 10px}
 [data-tip]{cursor:help}.k[data-tip],th[data-tip],.tip-u{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1px}
 #tip{position:fixed;z-index:20;max-width:280px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:8px 10px;pointer-events:none;opacity:0;transition:opacity .12s}#tip.on{opacity:1}
+.hero{padding:6px 0 26px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.hero .kick{font:700 14px "Fira Sans Condensed",sans-serif;letter-spacing:1.2px;color:var(--acc)}
+.hero h1{font:800 clamp(30px,5.6vw,50px)/1.04 "Fira Sans Condensed",sans-serif;margin:8px 0 14px;letter-spacing:-.5px;text-wrap:balance;max-width:20ch}
+.hero p{font-size:18px;max-width:60ch;margin:0}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;border:1px solid var(--rule);background:var(--paper)}
+.proof div{padding:12px 14px;border-left:1px solid var(--rule)}.proof div:first-child{border-left:0}
+.proof b{display:block;font:700 30px/1.05 "Fira Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.proof span{font-size:13.5px;color:var(--mut)}
+.sec{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 18px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.sec .n{font:800 40px/1 "Fira Sans Condensed",sans-serif;color:var(--acc)}
+.sec h3{font:700 24px/1.15 "Fira Sans Condensed",sans-serif;margin:0 0 8px}
+.sec p{margin:0 0 10px;max-width:66ch;font-size:16.5px}
+.facts{list-style:none;padding:0;margin:6px 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;max-width:760px}
+.facts li{padding-left:14px;border-left:3px solid var(--acc);font-size:15.5px;line-height:1.4}.facts b{display:block;font-family:"Fira Sans Condensed",sans-serif;font-size:16.5px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 12px;max-width:66ch}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 34px;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;background:var(--ink);color:var(--bg);font:700 13px/22px "Fira Sans Condensed",sans-serif;text-align:center}
+.mini{max-width:560px;margin:8px 0 10px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.cta a{font:700 16px "Fira Sans Condensed",sans-serif;text-decoration:none;padding:9px 18px;border:2px solid var(--ink);color:var(--ink)}.cta a.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.note{font-size:14px;color:var(--mut);max-width:66ch}
 footer{border-top:1px solid var(--rule);color:var(--mut);font-size:13px;padding-block:16px 30px}
-@media (max-width:720px){.board .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.cell:nth-child(3){border-left:0;padding-left:0}.grid,.how{grid-template-columns:minmax(0,1fr)}.why{padding-left:14px}.pick summary{grid-template-columns:44px minmax(0,1fr) auto}}
+@media (max-width:720px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(3){border-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--rule)}.sec{grid-template-columns:minmax(0,1fr)}.sec .n{font-size:30px}.facts{grid-template-columns:minmax(0,1fr)}.board .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.cell:nth-child(3){border-left:0;padding-left:0}.grid,.how{grid-template-columns:minmax(0,1fr)}.why{padding-left:14px}.tc{padding:11px 12px}.od{font-size:17px}}
 </style>
-<header><div class="in bar"><div class="logo">Strat<i>NBA</i></div>
-<nav class="nav"><a href="#today" data-v="today">Σήμερα</a><a href="#stats" data-v="stats">Απόδοση</a><a href="#history" data-v="history">Ιστορικό</a><a href="#method" data-v="method">Μέθοδος</a></nav></div></header>
+<header><div class="in bar"><a class="logo" href="#method" style="color:inherit;text-decoration:none">Strat<i>NBA</i></a>
+<nav class="nav"><a href="#method" data-v="method">Μέθοδος</a><a href="#today" data-v="today">Σήμερα</a><a href="#stats" data-v="stats">Απόδοση</a><a href="#history" data-v="history">Ιστορικό</a></nav></div></header>
 <section class="board"><div class="in" id="board"></div></section>
 <div id="tip" role="tooltip"></div>
 <main><div class="in" id="app"></div></main>
@@ -165,17 +185,20 @@ const MK={"Σουτ":"εκτελεσμένα σουτ","Πόντοι":"πόντ�
 let T=[],TD={date:"",bets:[]},FL="all",SHOW=30,SALL=false;
 let SIG="";
 function load(first){const q="?t="+Date.now();Promise.all([fetch("tickets.json"+q,{cache:"no-store"}).then(r=>r.json()),fetch("today.json"+q,{cache:"no-store"}).then(r=>r.json()).catch(()=>TD)]).then(([a,b])=>{const sig=JSON.stringify([a.length,b.t,(b.bets||[]).length,a.filter(t=>t.res==="open").length]);if(!first&&sig===SIG)return;SIG=sig;T=a.filter(t=>t.u>0);TD=b;board();
- const v=(location.hash||"#today").slice(1);if(first||v==="today"){const open=[...document.querySelectorAll("details.pick[open]")].length;if(!(open&&!first))route(true)}}).catch(()=>{})}
+ const v=(location.hash||"#method").slice(1);if(first||v==="today"||v==="method"){const open=[...document.querySelectorAll("details.pick[open]")].length;if(!(open&&!first))route(true)}}).catch(()=>{})}
 load(true);setInterval(()=>{if(!document.hidden)load(false)},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false)});
+function clvSel(){const x=[];T.forEach(t=>t.legs.forEach(l=>{if(l.c!=null&&l.o&&Math.abs(Math.round(l.o*100)-l.o*100)<1e-6)x.push(l.c)}));
+ if(x.length<20){const s=T.filter(t=>t.clv!=null&&t.legs.length===1);s.forEach(t=>x.push(t.clv))}
+ return {n:x.length,avg:x.reduce((a,b)=>a+b,0)/Math.max(1,x.length),beat:x.filter(v=>v>0).length/Math.max(1,x.length)}}
 const settled=()=>T.filter(t=>t.res!=="open"&&t.pl!=null).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 function board(){const S=settled().filter(t=>t.res!=="Επιστροφή"),st=S.reduce((a,t)=>a+t.u,0),pl=S.reduce((a,t)=>a+t.pl,0);
- const cl=T.filter(t=>t.clv!=null),clv=cl.reduce((a,t)=>a+t.clv,0)/Math.max(1,cl.length);
+ const CL=clvSel(),clv=CL.avg;
  const sg=S.filter(t=>t.legs.length===1),sst=sg.reduce((a,t)=>a+t.u,0),spl=sg.reduce((a,t)=>a+t.pl,0);
  const c=(k,v,s,cls,tip)=>`<div class="cell" data-tip="${tip||""}"><div class="k" data-tip="${tip||""}">${k}</div><div class="big ${cls||""}">${v}</div><div class="s">${s}</div></div>`;
  const w=S.filter(t=>t.res==="Κέρδος").length,l=S.filter(t=>t.res==="Χάσιμο").length;
- $("#board").innerHTML=c("Κέρδος",n2(pl)+"μ",`${S.length} δελτία από ${dd(S[0].d)}`,pl>=0?"up":"dn","μ = μονάδες πονταρίσματος (1 μονάδα = 10€). Καθαρό κέρδος όλων των δελτίων, μαζί με τα cash out.")+c("ROI",pc(pl/st),`σε ${Math.round(st)} μονάδες`,pl>=0?"up":"dn","Return on investment: κέρδος ÷ ποσό που παίχτηκε. +10% σημαίνει 10 λεπτά κέρδος για κάθε 1€ στοιχήματος.")+c("Μονά",pc(spl/sst),`${sg.length} δελτία · ${sg.filter(t=>t.res==="Κέρδος").length}–${sg.filter(t=>t.res==="Χάσιμο").length}`,spl>=0?"up":"dn","ROI μόνο στα μονά στοιχήματα, τη βάση της μεθόδου (χωρίς παρολί και bet builder).")+c("CLV",pc(clv),"έναντι τελικής απόδοσης",clv>=0?"up":"dn","Closing Line Value: πόσο καλύτερη ήταν η απόδοση που πήρα από την τελική, λίγο πριν το τζάμπολ. Θετικό = έπαιξα πριν «διορθωθεί» η αγορά. Μακροπρόθεσμα, ο πιο αξιόπιστος δείκτης ότι μια μέθοδος έχει αξία.")}
-function route(keep){const v=(location.hash||"#today").slice(1);document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
- ({today,stats,history,method}[v]||today)();if(!keep)window.scrollTo(0,0)}
+ $("#board").innerHTML=c("Κέρδος",n2(pl)+"μ",`${S.length} δελτία από ${dd(S[0].d)}`,pl>=0?"up":"dn","μ = μονάδες πονταρίσματος (1 μονάδα = 10€). Καθαρό κέρδος όλων των δελτίων, μαζί με τα cash out.")+c("ROI",pc(pl/st),`σε ${Math.round(st)} μονάδες`,pl>=0?"up":"dn","Return on investment: κέρδος ÷ ποσό που παίχτηκε. +10% σημαίνει 10 λεπτά κέρδος για κάθε 1€ στοιχήματος.")+c("Μονά",pc(spl/sst),`${sg.length} δελτία · ${sg.filter(t=>t.res==="Κέρδος").length}–${sg.filter(t=>t.res==="Χάσιμο").length}`,spl>=0?"up":"dn","ROI μόνο στα μονά στοιχήματα, τη βάση της μεθόδου (χωρίς παρολί και bet builder).")+c("CLV",pc(clv),`${Math.round(100*CL.beat)}% πάνω από το κλείσιμο`,clv>=0?"up":"dn","Closing Line Value: πόσο καλύτερη ήταν η απόδοση που πήρα από τη δίκαιη τελική απόδοση, λίγο πριν το τζάμπολ (χωρίς το περιθώριο της στοιχηματικής). Μέσος όρος ανά επιλογή. Θετικό = έπαιξα πριν «διορθωθεί» η αγορά: ο πιο αξιόπιστος δείκτης ότι μια μέθοδος έχει αξία.")}
+function route(keep){const v=(location.hash||"#method").slice(1);document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ ({today,stats,history,method}[v]||method)();if(!keep)window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 function tcard(t,open){const tg={"Κέρδος":["W","Κέρδος"],"Χάσιμο":["L","Χαμένο"],"Cash out":["C","Cash out"],"Επιστροφή":["V","Άκυρο"],"open":["P","Ανοιχτό"]}[t.res]||["V",t.res];
  const L=t.legs;L.forEach(l=>{if(!l.why&&l.k&&TD.players&&TD.players[l.k]&&ST_[l.m]){try{l.why=RS.postReasons(TD.players[l.k],{mk:l.m,side:l.sd==="X+"?"Over":l.sd,L:l.sd==="X+"?l.L-0.5:l.L,proj:l.proj})}catch(e){l.why=[]}}});const why=L.flatMap(l=>(l.why||[]).slice(0,3).map(w=>(L.length>1?`<b>${esc(l.p.split(" ").slice(-1)[0])}:</b> `:"")+esc(w)));
@@ -203,12 +226,13 @@ function stats(){const S=settled();let c=0;const R=S.filter(t=>t.res!=="Επισ
  <div class="panel chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Σωρευτικό κέρδος"><path d="${area}" fill="var(--acc)" opacity=".12"/><line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--rule)" stroke-width="1.5"/><path d="${line}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
  <text x="${P}" y="${H-8}" font-size="13" fill="var(--mut)">${dd(R[0].d)}</text><text x="${W-P}" y="${H-8}" font-size="13" fill="var(--mut)" text-anchor="end">${dd(R[R.length-1].d)}</text><text x="${W-P}" y="${Math.max(18,Y(Math.max(...pts))-8)}" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="end">${n2(pts[pts.length-1])}μ</text></svg></div>
  <div class="grid" style="margin-top:26px"><div><h2>Ανά βραδιά</h2><div class="panel tw"><table><tr><th class="l">Βραδιά</th><th>Δελτ.</th><th data-tip="Κερδισμένα–χαμένα δελτία">Κ–Χ</th><th data-tip="Κέρδος/ζημιά σε μονάδες (1 μονάδα = 10€)">Μον.</th><th data-tip="Σωρευτικό κέρδος ως και εκείνη τη βραδιά">Σύνολο</th></tr>${nights.map(([d,o,c])=>`<tr><td class="l">${dd(d)}</td><td>${o.n}</td><td>${o.w}–${o.l}</td><td class="${o.pl>=0?"w":"ls"}">${n2(o.pl)}</td><td>${n2(c)}</td></tr>`).join("")}</table></div></div>
- <div><h2>Μονά ανά αγορά</h2><div class="panel tw"><table><tr><th class="l">Αγορά</th><th>Δελτ.</th><th data-tip="Κερδισμένα–χαμένα δελτία">Κ–Χ</th><th data-tip="Κέρδος/ζημιά σε μονάδες (1 μονάδα = 10€)">Μον.</th><th data-tip="Κέρδος ÷ ποσό που παίχτηκε">ROI</th></tr>${Object.entries(bm).sort((a,b)=>b[1].n-a[1].n).filter(([m,o])=>o.n>=3).map(([m,o])=>row(m==="Σουτ"?"<b>Σουτ</b>":m,o)).join("")}</table></div></div></div>`}
-function history(){const F=[["all","Όλα"],["single","Μονά"],["multi","Παρολί"],["Σουτ","Σουτ"],["open","Ανοιχτά"]];
- const L=T.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).filter(t=>FL==="all"||(FL==="single"&&t.legs.length===1)||(FL==="multi"&&t.legs.length>1)||(FL==="open"&&t.res==="open")||(FL==="Σουτ"&&t.legs.some(g=>g.m==="Σουτ")));
+ <div><h2>Μονά ανά αγορά</h2><div class="panel tw"><table><tr><th class="l">Αγορά</th><th>Δελτ.</th><th data-tip="Κερδισμένα–χαμένα δελτία">Κ–Χ</th><th data-tip="Κέρδος/ζημιά σε μονάδες (1 μονάδα = 10€)">Μον.</th><th data-tip="Κέρδος ÷ ποσό που παίχτηκε">ROI</th></tr>${Object.entries(bm).sort((a,b)=>b[1].n-a[1].n).filter(([m,o])=>o.n>=3).map(([m,o])=>row(m,o)).join("")}</table></div></div></div>`}
+const BIG=t=>t.pl!=null&&(t.pl>=1.5||(t.legs.length===1&&t.res==="Κέρδος"&&t.o>=2.2&&t.u>=0.9));
+function history(){const F=[["all","Όλα"],["big","Μεγαλύτερα ταμεία"],["single","Μονά"],["multi","Παρολί"],["open","Ανοιχτά"]];
+ const L=T.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).filter(t=>FL==="all"||(FL==="single"&&t.legs.length===1)||(FL==="multi"&&t.legs.length>1)||(FL==="open"&&t.res==="open")||(FL==="big"&&BIG(t)));if(FL==="big")L.sort((a,b)=>b.pl-a.pl);
  const tg={"Κέρδος":["W","Κ"],"Χάσιμο":["L","Χ"],"Cash out":["C","CO"],"Επιστροφή":["V","—"],"open":["P","…"]};
  const mk={w:"✓",l:"✗",v:"○",p:"·",o:"·"};
- $("#app").innerHTML=`<h2>Ιστορικό</h2><p class="sub">Όλα τα δελτία, και τα χαμένα</p><div class="chips">${F.map(([k,l])=>`<button data-f="${k}" class="${FL===k?"on":""}">${l}</button>`).join("")}</div>
+ $("#app").innerHTML=`<h2>Ιστορικό</h2><p class="sub">${FL==="big"?"Δελτία με καθαρό κέρδος 15€ και πάνω, και κερδισμένα μονά σε απόδοση 2,20+ με ολόκληρη μονάδα":"Όλα τα δελτία, και τα χαμένα"}</p><div class="chips">${F.map(([k,l])=>`<button data-f="${k}" class="${FL===k?"on":""}">${l}</button>`).join("")}</div>
  <div class="panel tw"><table><tr><th class="l">Βρ.</th><th class="l">Επιλογές</th><th>Απόδ.</th><th data-tip="Κέρδος/ζημιά σε μονάδες (1 μονάδα = 10€)">Μον.</th><th></th><th>±</th></tr>${L.slice(0,SHOW).map(t=>{const g=tg[t.res]||["V",t.res];return `<tr><td class="l">${dd(t.d)}</td><td class="lg">${t.legs.map(x=>`<span><span class="mark ${x.r==="w"?"w":x.r==="l"?"ls":""}">${mk[x.r]||"·"}</span>${x.p} <em>${MK[x.m]||x.m} ${x.s}${x.a!=null&&x.a!==""?" · "+x.a:""}</em></span>`).join("")}</td><td>${od(t.o)}</td><td>${nl(t.u.toFixed(2))}</td><td><span class="tag ${g[0]}" data-tip="${TT[g[0]]||""}">${g[1]}</span></td><td class="${t.pl>0?"w":t.pl<0?"ls":""}">${t.res==="open"?"":n2(t.pl)}</td></tr>`}).join("")}</table>
  ${L.length>SHOW?`<button class="more" id="morer">Περισσότερα</button>`:""}</div>`}
 function best(){const M={};settled().filter(t=>t.legs.length===1&&t.res!=="Επιστροφή").forEach(t=>{const g=t.legs[0];const sd=g.sd==="X+"?"Over":g.sd;[g.m,g.m+"|"+sd].forEach(k=>{const o=M[k]=M[k]||{n:0,u:0,pl:0,w:0,l:0};o.n++;o.u+=t.u;o.pl+=t.pl;o.w+=t.res==="Κέρδος";o.l+=t.res==="Χάσιμο"})});
@@ -216,13 +240,65 @@ function best(){const M={};settled().filter(t=>t.legs.length===1&&t.res!=="Επ�
  const roi=k=>M[k]&&M[k].u?M[k].pl/M[k].u:null;const C=Object.entries(M).filter(([k,o])=>{if(o.n<12)return false;const [m,sd]=k.split("|");if(!sd)return !(roi(m+"|Over")<0||roi(m+"|Under")<0);const ot=roi(m+"|"+(sd==="Over"?"Under":"Over"));return ot!=null&&ot<0}).sort((a,b)=>b[1].pl/b[1].u-a[1].pl/a[1].u);const pick=[];C.forEach(e=>{if(pick.length<2&&!pick.some(p=>p[0].split("|")[0]===e[0].split("|")[0]))pick.push(e)});
  const WHY={"Ασίστ":"Οι ασίστ ακολουθούν τον ρόλο με την μπάλα, που αλλάζει αμέσως όταν λείπει ένας συμπαίκτης· οι γραμμές αργούν να το πιάσουν, τα tracking stats (πιθανές ασίστ, touches) το δείχνουν νωρίτερα.","Ριμπάουντ":"Στις μικρές γραμμές τις περισσότερες βραδιές ο παίκτης βγάζει κάτω από τον μέσο όρο του, και κάθε απρόοπτο (λιγότερα λεπτά, φάουλ, ματς που κρίνεται νωρίς) βοηθά το Under."};
  return pick.map(([k,o])=>`<b>${lab(k)}</b> ${pc(o.pl/o.u)} ROI (${o.w}–${o.l})`).join(" · ")+(pick.length?". "+pick.map(([k])=>WHY[k.split("|")[0]]).filter(Boolean).join(" "):"")}
-function method(){$("#app").innerHTML=`<div class="how">
- <div><div class="n">01</div><h3>Μοντέλο</h3><p>Δικό μου μοντέλο προβλέπει λεπτά και στατιστικά κάθε παίκτη για απόψε, από box scores, tracking και expected stats, πεντάδες και αντίπαλο, και τα συγκρίνει με τις γραμμές.</p></div>
- <div><div class="n">02</div><h3>Η δική μου ματιά</h3><p>Πάνω σε αυτό βάζω τη δική μου ανάγνωση: injury reports, ρόλοι και rotations, ό,τι δεν πιάνουν τα νούμερα. Παίζω μόνο ό,τι περνά και τα δύο φίλτρα.</p></div>
- <div><div class="n">03</div><h3>Πού κερδίζουμε</h3><p>${best()}</p></div></div>
- <div class="rules"><p><b>Ό,τι παίζω, μπαίνει εδώ.</b> Από όλες τις στοιχηματικές, σε μονάδες. Τίποτα δεν σβήνεται, ούτε τα cash out.</p>
- <p><b>Αν ένας παίκτης δεν αγωνιστεί,</b> η επιλογή του βγαίνει εκτός και δεν μετράει.</p>
- <p><b>CLV.</b> Συγκρίνω την απόδοση που πήρα με την τελική πριν το τζάμπολ.</p></div>`}
+function method(){const S=settled().filter(t=>t.res!=="Επιστροφή"),sg=S.filter(t=>t.legs.length===1);
+ const su=x=>x.reduce((a,t)=>a+t.u,0),sp=x=>x.reduce((a,t)=>a+t.pl,0),CL=clvSel(),nights=new Set(S.map(t=>t.d)).size;
+ const legsN=S.reduce((a,t)=>a+t.legs.filter(l=>l.r!=="v").length,0);
+ const tier=[["Πλήρης","1 μονάδα",t=>t.u>=0.9&&t.u<=1.05],["Τα 2/3","0,66 μονάδας",t=>t.u>=0.6&&t.u<0.9],["Μισή","0,5 μονάδας",t=>t.u>=0.45&&t.u<0.6]].map(([a,b,f])=>{const x=sg.filter(f);return [a,b,x]}).filter(r=>r[2].length>=5);
+ const M={};sg.forEach(t=>{const g=t.legs[0],sd=g.sd==="X+"?"Over":g.sd,k=g.m+"|"+sd;const o=M[k]=M[k]||[];o.push(t)});
+ const mk=Object.entries(M).filter(([k,x])=>x.length>=8).map(([k,x])=>[k,x,sp(x)/su(x)]).sort((a,b)=>b[2]-a[2]);
+ const lab=k=>{const [m,sd]=k.split("|");return (MK[m]||m).replace(/^./,c=>c.toUpperCase())+" "+sd};
+ const wl=x=>`${x.filter(t=>t.res==="Κέρδος").length}–${x.filter(t=>t.res==="Χάσιμο").length}`;
+ const cal=[];T.forEach(t=>t.legs.forEach(l=>{if(l.pm!=null&&(l.r==="w"||l.r==="l"))cal.push([l.pm,l.r==="w"])}));
+ const B=[[0,.52,"κάτω από 52%"],[.52,.58,"52–58%"],[.58,.64,"58–64%"],[.64,1.01,"64% και πάνω"]].map(([a,b,n])=>{const x=cal.filter(c=>c[0]>=a&&c[0]<b);return [n,x.length,x.reduce((s,c)=>s+c[0],0)/Math.max(1,x.length),x.filter(c=>c[1]).length/Math.max(1,x.length)]}).filter(r=>r[1]>=8);
+ const ROW=(a,b,x,cls)=>`<tr><td class="l">${a}</td><td class="l" style="color:var(--mut)">${b}</td><td>${x.length}</td><td>${wl(x)}</td><td class="${sp(x)>=0?"w":"ls"}">${pc(sp(x)/su(x))}</td></tr>`;
+ const pct=v=>Math.round(100*v)+"%";
+ $("#app").innerHTML=`<section class="hero"><div class="kick">STRATNBA · NBA PLAYER PROPS</div>
+ <h1>Κάθε γραμμή περνάει από μοντέλο. Κάθε δελτίο μπαίνει εδώ.</h1>
+ <p>Παίζω πόντους, ριμπάουντ, ασίστ και σουτ παικτών του NBA. Δεν διαλέγω με το ένστικτο: ένα μοντέλο που έχω χτίσει από το μηδέν βγάζει πρόβλεψη για κάθε παίκτη κάθε βράδυ, και εγώ ελέγχω ό,τι δεν μπορούν να δουν τα νούμερα. Ό,τι παίζω το βλέπεις εδώ τη στιγμή που το παίζω, με την απόδοση που το πήρα, κερδισμένο ή χαμένο.</p>
+ <div class="proof"><div data-tip="Βραδιές NBA με τουλάχιστον ένα δελτίο"><b>${nights}</b><span>βραδιές</span></div><div data-tip="Επιλογές σε όλα τα δελτία που κρίθηκαν (χωρίς τις άκυρες)"><b>${legsN}</b><span>επιλογές</span></div><div data-tip="Ποσοστό επιλογών όπου η απόδοση που πήρα ήταν καλύτερη από τη δίκαιη τελική απόδοση πριν το τζάμπολ"><b class="w">${pct(CL.beat)}</b><span>νίκησαν το κλείσιμο</span></div><div data-tip="ROI στα μονά: κέρδος ÷ ποσό που παίχτηκε"><b class="${sp(sg)>=0?"w":"ls"}">${pc(sp(sg)/su(sg))}</b><span>ROI στα μονά</span></div></div>
+ <div class="cta"><a class="p" href="#today">Τι παίζω απόψε</a><a href="#history">Όλο το ιστορικό</a></div></section>
+
+ <section class="sec"><div class="n">01</div><div><h3>Τι δεδομένα μαζεύω</h3>
+ <p>Το μοντέλο τρέφεται κάθε μέρα αυτόματα με όλη τη σεζόν, αγώνα προς αγώνα. Όχι μόνο μέσους όρους: αυτό που με ενδιαφέρει είναι <i>γιατί</i> ένας παίκτης βγάζει τα νούμερα που βγάζει.</p>
+ <ul class="facts"><li><b>Box scores & λεπτά</b>Κάθε αγώνας της σεζόν, βασικός ή αλλαγή, πόσα λεπτά και με ποια τάση.</li>
+ <li><b>Tracking stats</b>Touches, πιθανές ασίστ, ευκαιρίες για ριμπάουντ, drives: τι κάνει ο παίκτης πριν φανεί στο box score.</li>
+ <li><b>Expected stats</b>Πόσους πόντους και τρίποντα «άξιζε» από την ποιότητα των σουτ του, ώστε να ξεχωρίζει η τύχη από τη φόρμα.</li>
+ <li><b>Απουσίες & rotations</b>Τι αλλάζει στον ρόλο του όταν λείπει ένας συμπαίκτης: λεπτά, μπάλα, σουτ.</li>
+ <li><b>Αντίπαλος</b>Τι επιτρέπει η άμυνά του ανά θέση και ανά στατιστικό, και με τι ρυθμό παίζει.</li>
+ <li><b>Αγορά</b>Γραμμές και αποδόσεις από Superbet, Stoiximan και Pamestoixima, καταγεγραμμένες ως το τζάμπολ.</li></ul></div></section>
+
+ <section class="sec"><div class="n">02</div><div><h3>Πώς δουλεύει το μοντέλο</h3>
+ <ol class="steps"><li><b>Λεπτά.</b> Πρώτα προβλέπει πόσο θα παίξει απόψε, γιατί από εκεί ξεκινούν όλα: ρόλος, πρόσφατη τάση, απουσίες.</li>
+ <li><b>Παραγωγή ανά λεπτό.</b> Για κάθε στατιστικό, τι βγάζει ανά λεπτό, διορθωμένο για τον αντίπαλο, τον ρυθμό και τα tracking/expected stats.</li>
+ <li><b>Κατανομή, όχι ένας αριθμός.</b> Δεν λέει «θα βάλει 18». Λέει πόσο πιθανό είναι να περάσει ή να μείνει κάτω από τη συγκεκριμένη γραμμή.</li>
+ <li><b>Σύγκριση με την απόδοση.</b> Η πιθανότητα του μοντέλου μπαίνει απέναντι σε αυτήν που κρύβει η απόδοση. Παίζεται μόνο ό,τι έχει αξία.</li></ol>
+ ${B.length?`<p>Και ελέγχεται. Όταν το μοντέλο δίνει μια πιθανότητα, τόσο περίπου πρέπει να βγαίνει:</p><div class="panel tw mini"><table><tr><th class="l">Το μοντέλο έδινε</th><th>Επιλογές</th><th data-tip="Μέση πιθανότητα που έδινε το μοντέλο τη στιγμή που παίχτηκε">Έδινε</th><th data-tip="Πόσες από αυτές βγήκαν τελικά">Βγήκαν</th></tr>${B.map(r=>`<tr><td class="l">${r[0]}</td><td>${r[1]}</td><td>${pct(r[2])}</td><td class="${r[3]>=r[2]?"w":""}">${pct(r[3])}</td></tr>`).join("")}</table></div>`:""}</div></section>
+
+ <section class="sec"><div class="n">03</div><div><h3>Η δική μου ματιά</h3>
+ <p>Το μοντέλο ξέρει ό,τι έχει γίνει. Δεν ξέρει τι θα ανακοινωθεί μία ώρα πριν το τζάμπολ. Εκεί μπαίνω εγώ: διαβάζω τα injury reports ως την τελευταία στιγμή, βλέπω ποιος παίρνει τα λεπτά όταν λείπει κάποιος, πώς αλλάζουν οι rotations, ποιος θα έχει την μπάλα στα χέρια.</p>
+ <p>Ένα στοιχήμα παίζεται μόνο αν περάσει και τα δύο φίλτρα: αξία στο μοντέλο και λογική εξήγηση στο παρκέ. Αν ο λόγος δεν στέκει, δεν παίζεται, όσο καλή κι αν φαίνεται η απόδοση.</p></div></section>
+
+ <section class="sec"><div class="n">04</div><div><h3>Σταθερό ποντάρισμα</h3>
+ <p>Ποντάρω σε <b class="tip-u" data-tip="1 μονάδα = 10€. Όλα τα αποτελέσματα της σελίδας είναι σε μονάδες.">μονάδες</b>, ποτέ «όλα σε ένα». Το ποσό εξαρτάται από το πόσο σίγουρος είμαι, όχι από το αν έχασα χθες:</p>
+ <div class="panel tw mini"><table><tr><th class="l">Ποντάρισμα</th><th class="l"></th><th>Μονά</th><th data-tip="Κερδισμένα–χαμένα">Κ–Χ</th><th data-tip="Κέρδος ÷ ποσό που παίχτηκε">ROI</th></tr>${tier.map(([a,b,x])=>ROW(a,b,x)).join("")}</table></div>
+ <p><b>Πλήρης</b> όταν μοντέλο και ανάγνωση συμφωνούν δυνατά. <b>Τα 2/3</b> όταν υπάρχει αξία αλλά και ρίσκο (λεπτά, πιθανή απουσία). <b>Μισή</b> όταν η αξία είναι μικρότερη. Τα παρολί παίζονται μόνο με μικρά ποσά.</p></div></section>
+
+ <section class="sec"><div class="n">05</div><div><h3>Η απόδειξη: CLV</h3>
+ <p>Τα κέρδη σε λίγους μήνες μπορεί να είναι και τύχη. Το <b class="tip-u" data-tip="Closing Line Value">CLV</b> δεν είναι. Συγκρίνει την απόδοση που πήρα με την τελική απόδοση της αγοράς λίγο πριν το τζάμπολ, όταν έχουν βγει όλα τα νέα και έχουν ποντάρει όλοι. Αν παίρνεις σταθερά καλύτερη τιμή από το κλείσιμο, βρίσκεις αξία πριν τη δει η αγορά.</p>
+ <div class="proof" style="max-width:560px;grid-template-columns:repeat(3,minmax(0,1fr))"><div><b class="${CL.avg>=0?"w":"ls"}">${pc(CL.avg)}</b><span>μέσο CLV</span></div><div><b>${pct(CL.beat)}</b><span>πάνω από το κλείσιμο</span></div><div><b>${CL.n}</b><span>επιλογές με κλείσιμο</span></div></div>
+ <p class="note" style="margin-top:12px">Πώς μετριέται: κλείσιμο = η τελευταία απόδοση πριν το τζάμπολ, στην ίδια γραμμή. Αφαιρείται το περιθώριο της στοιχηματικής (Over και Under μαζί), ώστε να μένει η δίκαιη πιθανότητα. CLV = απόδοση που πήρα × δίκαιη πιθανότητα − 1. Μετριέται ανά επιλογή· τα bet builder δεν μετράνε, γιατί δεν έχουν δική τους απόδοση ανά σκέλος.</p></div></section>
+
+ <section class="sec"><div class="n">06</div><div><h3>Πού κερδίζουμε</h3>
+ <p>Μονά, ανά αγορά, με τουλάχιστον 8 δελτία. ${WHY0()}</p>
+ <div class="panel tw mini"><table><tr><th class="l">Αγορά</th><th>Μονά</th><th data-tip="Κερδισμένα–χαμένα">Κ–Χ</th><th data-tip="Κέρδος/ζημιά σε μονάδες">Μον.</th><th data-tip="Κέρδος ÷ ποσό που παίχτηκε">ROI</th></tr>${mk.map(([k,x,r])=>`<tr><td class="l">${lab(k)}</td><td>${x.length}</td><td>${wl(x)}</td><td class="${r>=0?"w":"ls"}">${n2(sp(x))}</td><td class="${r>=0?"w":"ls"}">${pc(r)}</td></tr>`).join("")}</table></div></div></section>
+
+ <section class="sec" style="border-bottom:0"><div class="n">07</div><div><h3>Κανόνες της σελίδας</h3>
+ <p><b>Ό,τι παίζω, μπαίνει εδώ</b>, από όλες τις στοιχηματικές, τη στιγμή που το παίζω. Τίποτα δεν σβήνεται: ούτε τα χαμένα, ούτε τα cash out.</p>
+ <p><b>Αν ένας παίκτης δεν αγωνιστεί</b>, η επιλογή του είναι άκυρη και δεν μετράει, όπως ακριβώς τη μετράει η στοιχηματική.</p>
+ <p class="note">Προσωπικό ημερολόγιο, όχι συμβουλή. 21+ | Παίξε υπεύθυνα.</p></div></section>`}
+function WHY0(){const M={};settled().filter(t=>t.legs.length===1&&t.res!=="Επιστροφή").forEach(t=>{const m=t.legs[0].m;const o=M[m]=M[m]||{u:0,pl:0};o.u+=t.u;o.pl+=t.pl});
+ const W={"Ασίστ":"Οι ασίστ ακολουθούν τον ρόλο με την μπάλα, που αλλάζει αμέσως όταν λείπει ένας συμπαίκτης· οι γραμμές αργούν να το πιάσουν, τα tracking stats το δείχνουν νωρίτερα.","Ριμπάουντ":"Στις μικρές γραμμές ριμπάουντ, κάθε απρόοπτο (λιγότερα λεπτά, φάουλ, ματς που κρίνεται νωρίς) βοηθά το Under."};
+ return Object.keys(W).filter(m=>M[m]&&M[m].u&&M[m].pl/M[m].u>0.05).map(m=>W[m]).join(" ")}
 const TIP=document.getElementById("tip");let tipEl=null;
 function showTip(el,x,y){const t=el.getAttribute("data-tip");if(!t){hideTip();return}TIP.textContent=t;TIP.classList.add("on");tipEl=el;const r=TIP.getBoundingClientRect();let L=Math.min(x+12,innerWidth-r.width-8),T_=y+16;if(T_+r.height>innerHeight-8)T_=y-r.height-12;TIP.style.left=Math.max(8,L)+"px";TIP.style.top=Math.max(8,T_)+"px"}
 function hideTip(){TIP.classList.remove("on");tipEl=null}
