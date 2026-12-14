@@ -96,9 +96,17 @@ td.lg{white-space:normal;text-align:left;min-width:230px}
 .note{font-size:14px;color:var(--mut);max-width:66ch}
 footer{border-top:1px solid var(--rule);color:var(--mut);font-size:13px;padding-block:16px 30px}
 @media (max-width:720px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(3){border-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--rule)}.sec{grid-template-columns:minmax(0,1fr)}.sec .n{font-size:30px}.facts{grid-template-columns:minmax(0,1fr)}.board .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.cell:nth-child(3){border-left:0;padding-left:0}.grid,.how{grid-template-columns:minmax(0,1fr)}.why{padding-left:14px}.tc{padding:11px 12px}.od{font-size:17px}}
+.kpi{margin-top:0}.kpi .k{display:block;font-size:13.5px;color:var(--mut)}.kpi b{font-size:27px}.kpi b.w{color:var(--win)}.kpi b.ls{color:var(--loss)}
+h2.mt{margin-top:34px}.h3{font:700 19px "Fira Sans Condensed",sans-serif;margin:18px 0 2px}
+.grid2 th,.grid2 td{padding:7px 5px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}.grid2>*{min-width:0}
+td.l{position:relative}.sh{position:absolute;left:0;bottom:2px;height:3px;background:var(--acc);opacity:.35}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.cal2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.cal2 svg{width:100%;height:auto;display:block}
+.calside .k{font-size:13.5px;color:var(--mut)}.calside b{display:block;font:700 34px/1.1 "Fira Sans Condensed",sans-serif}.calside b.w{color:var(--win)}.calside b.ls{color:var(--loss)}.calside span{color:var(--mut);font-size:14px}.calside ul{margin:12px 0 0;padding-left:18px;font-size:15px}
+@media (max-width:720px){.chart{overflow-x:auto}.chart svg{min-width:640px}.grid2,.cal2{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:23px}}
 </style>
 <header><div class="in bar"><a class="logo" href="#method" style="color:inherit;text-decoration:none">Strat<i>NBA</i></a>
-<nav class="nav"><a href="#method" data-v="method">Μέθοδος</a><a href="#today" data-v="today">Σήμερα</a><a href="#stats" data-v="stats">Απόδοση</a><a href="#history" data-v="history">Ιστορικό</a></nav></div></header>
+<nav class="nav"><a href="#method" data-v="method">Μέθοδος</a><a href="#today" data-v="today">Σήμερα</a><a href="#stats" data-v="stats">Απόδοση</a><a href="#money" data-v="money">Ταμείο</a><a href="#history" data-v="history">Ιστορικό</a></nav></div></header>
 <section class="board"><div class="in" id="board"></div></section>
 <div id="tip" role="tooltip"></div>
 <main><div class="in" id="app"></div></main>
@@ -198,7 +206,7 @@ function board(){const S=settled().filter(t=>t.res!=="Επιστροφή"),st=S.
  const w=S.filter(t=>t.res==="Κέρδος").length,l=S.filter(t=>t.res==="Χάσιμο").length;
  $("#board").innerHTML=c("Κέρδος",n2(pl)+"μ",`${S.length} δελτία από ${dd(S[0].d)}`,pl>=0?"up":"dn","μ = μονάδες πονταρίσματος (1 μονάδα = 10€). Καθαρό κέρδος όλων των δελτίων, μαζί με τα cash out.")+c("ROI",pc(pl/st),`σε ${Math.round(st)} μονάδες`,pl>=0?"up":"dn","Return on investment: κέρδος ÷ ποσό που παίχτηκε. +10% σημαίνει 10 λεπτά κέρδος για κάθε 1€ στοιχήματος.")+c("Μονά",pc(spl/sst),`${sg.length} δελτία · ${sg.filter(t=>t.res==="Κέρδος").length}–${sg.filter(t=>t.res==="Χάσιμο").length}`,spl>=0?"up":"dn","ROI μόνο στα μονά στοιχήματα, τη βάση της μεθόδου (χωρίς παρολί και bet builder).")+c("CLV",pc(clv),`${Math.round(100*CL.beat)}% πάνω από το κλείσιμο`,clv>=0?"up":"dn","Closing Line Value: πόσο καλύτερη ήταν η απόδοση που πήρα από τη δίκαιη τελική απόδοση, λίγο πριν το τζάμπολ (χωρίς το περιθώριο της στοιχηματικής). Μέσος όρος ανά επιλογή. Θετικό = έπαιξα πριν «διορθωθεί» η αγορά: ο πιο αξιόπιστος δείκτης ότι μια μέθοδος έχει αξία.")}
 function route(keep){const v=(location.hash||"#method").slice(1);document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
- ({today,stats,history,method}[v]||method)();if(!keep)window.scrollTo(0,0)}
+ ({today,stats,history,method,money}[v]||method)();if(!keep)window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 function tcard(t,open){const tg={"Κέρδος":["W","Κέρδος"],"Χάσιμο":["L","Χαμένο"],"Cash out":["C","Cash out"],"Επιστροφή":["V","Άκυρο"],"open":["P","Ανοιχτό"]}[t.res]||["V",t.res];
  const L=t.legs;L.forEach(l=>{if(!l.why&&l.k&&TD.players&&TD.players[l.k]&&ST_[l.m]){try{l.why=RS.postReasons(TD.players[l.k],{mk:l.m,side:l.sd==="X+"?"Over":l.sd,L:l.sd==="X+"?l.L-0.5:l.L,proj:l.proj})}catch(e){l.why=[]}}});const why=L.flatMap(l=>(l.why||[]).slice(0,3).map(w=>(L.length>1?`<b>${esc(l.p.split(" ").slice(-1)[0])}:</b> `:"")+esc(w)));
@@ -307,4 +315,93 @@ document.addEventListener("touchstart",e=>{const el=e.target.closest("[data-tip]
 addEventListener("scroll",hideTip,{passive:true});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){FL=b.dataset.f;SHOW=30;history();return}
  if(e.target.id==="morer"){SHOW+=50;history()}});
+// ---------------- v3.79: Ταμείο (οικονομικά στατιστικά) ----------------
+const EUR=v=>(v>=0?"+":"−")+Math.abs(10*v).toFixed(2).replace(".",",")+"€";
+const EU=v=>(10*v).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"€";
+const MON=["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιούν","Ιούλ","Αύγ","Σεπ","Οκτ","Νοέ","Δεκ"];
+const MONL=["Ιανουάριος","Φεβρουάριος","Μάρτιος","Απρίλιος","Μάιος","Ιούνιος","Ιούλιος","Αύγουστος","Σεπτέμβριος","Οκτώβριος","Νοέμβριος","Δεκέμβριος"];
+const WD=["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"];
+let MSEL=null;
+function mAgg(L){const o={n:L.length,st:0,ret:0,pl:0,w:0,l:0,co:0,od:0};L.forEach(t=>{o.st+=t.u;o.pl+=t.pl;o.ret+=t.u+t.pl;o.od+=t.u*(t.o||1);if(t.res==="Κέρδος")o.w++;if(t.res==="Χάσιμο")o.l++;if(t.res==="Cash out")o.co++});o.roi=o.st?o.pl/o.st:0;o.ao=o.st?o.od/o.st:0;return o}
+function barSVG(rows,{H=230,lab=r=>r.k,tip=r=>"",tick=null}={}){ // rows:[{k,v}] polarity bars, one axis
+ const W=900,P=34,PB=26,n=rows.length,mx=Math.max(0.01,...rows.map(r=>r.v)),mn=Math.min(0,...rows.map(r=>r.v)),rng=mx-mn;
+ const Y=v=>P/2+(H-P/2-PB)*(mx-v)/rng,bw=Math.max(2,Math.min(46,(W-2*P)/n-2)),step=(W-2*P)/n;
+ const ticks=[];const s=Math.pow(10,Math.floor(Math.log10(rng/3||1)));const stp=[1,2,5,10].map(k=>k*s).find(k=>rng/k<=5)||s*10;for(let v=Math.ceil(mn/stp)*stp;v<=mx+1e-9;v+=stp)ticks.push(+v.toFixed(6));
+ let g=ticks.map(v=>`<line x1="${P}" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" stroke-width="${v===0?1.5:1}" ${v===0?"":'stroke-dasharray="2 4"'}/><text x="${P-6}" y="${Y(v)+4}" font-size="12" fill="var(--mut)" text-anchor="end">${nl(String(v))}</text>`).join("");
+ rows.forEach((r,i)=>{const x=P+i*step+(step-bw)/2,y0=Y(0),y1=Y(r.v),h=Math.max(1,Math.abs(y1-y0)),y=Math.min(y0,y1),c=r.v>=0?"var(--win)":"var(--loss)",rad=Math.min(4,bw/2);
+  const path=r.v>=0?`M${x},${y0} V${y+rad} Q${x},${y} ${x+rad},${y} H${x+bw-rad} Q${x+bw},${y} ${x+bw},${y+rad} V${y0} Z`:`M${x},${y0} V${y0+h-rad} Q${x},${y0+h} ${x+rad},${y0+h} H${x+bw-rad} Q${x+bw},${y0+h} ${x+bw},${y0+h-rad} V${y0} Z`;
+  g+=`<g data-tip="${esc(tip(r))}"><rect x="${P+i*step}" y="${P/2}" width="${step}" height="${H-P/2-PB}" fill="transparent"/><path d="${path}" fill="${c}"/></g>`;
+  if(!tick||tick(i,n))g+=`<text x="${x+bw/2}" y="${H-8}" font-size="12" fill="var(--mut)" text-anchor="middle">${esc(lab(r))}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`}
+function lineSVG(pts,{H=230,dates=[]}={}){const W=900,P=34,PB=26,mx=Math.max(0,...pts),mn=Math.min(0,...pts),rng=Math.max(1e-6,mx-mn);
+ const X=i=>P+(W-P-10)*i/Math.max(1,pts.length-1),Y=v=>P/2+(H-P/2-PB)*(mx-v)/rng;let peak=-1e9;const dd_=pts.map(v=>{peak=Math.max(peak,v);return v-peak});
+ const ln=pts.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("");
+ let pk=-1e9;const top=pts.map(v=>pk=Math.max(pk,v));const dda=`M${X(0)},${Y(top[0])} `+top.map((v,i)=>`L${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")+" "+pts.map((v,i)=>[i,v]).reverse().map(([i,v])=>`L${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")+" Z";
+ const hit=pts.map((v,i)=>`<rect x="${X(i)-(W/pts.length)/2}" y="${P/2}" width="${W/pts.length}" height="${H-P/2-PB}" fill="transparent" data-tip="${esc((dates[i]?dd(dates[i])+" · ":"")+"σωρευτικά "+n2(v)+"μ ("+EUR(v)+")"+(dd_[i]<-0.01?" · "+n2(dd_[i])+"μ από την κορυφή":" · νέα κορυφή"))}"/>`).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${P}" x2="${W-6}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--rule)" stroke-width="1.5"/><path d="${dda}" fill="var(--loss)" opacity=".14"/><path d="${ln}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+ <text x="${P}" y="${H-8}" font-size="12" fill="var(--mut)">${dates[0]?dd(dates[0]):""}</text><text x="${W-6}" y="${H-8}" font-size="12" fill="var(--mut)" text-anchor="end">${dates.length?dd(dates[dates.length-1]):""}</text>${hit}</svg>`}
+function calSVG(ym,byDay){const [y,m]=ym.split("-").map(Number),first=new Date(Date.UTC(y,m-1,1)),days=new Date(Date.UTC(y,m,0)).getUTCDate(),off=(first.getUTCDay()+6)%7;
+ const C=44,G=4,W=7*(C+G),rows=Math.ceil((off+days)/7),H=22+rows*(C+G);const mxa=Math.max(0.5,...Object.values(byDay).map(o=>Math.abs(o.pl)));
+ let g=["Δ","Τ","Τ","Π","Π","Σ","Κ"].map((d,i)=>`<text x="${i*(C+G)+C/2}" y="14" font-size="12" fill="var(--mut)" text-anchor="middle">${d}</text>`).join("");
+ for(let d=1;d<=days;d++){const k=`${ym}-${String(d).padStart(2,"0")}`,o=byDay[k],i=off+d-1,x=(i%7)*(C+G),yy=22+Math.floor(i/7)*(C+G);
+  const a=o?0.18+0.82*Math.min(1,Math.abs(o.pl)/mxa):0,fill=o?(o.pl>=0?"var(--win)":"var(--loss)"):"var(--soft)";
+  g+=`<g data-tip="${o?esc(`${dd(k)} · ${o.n} δελτία · ${o.w}–${o.l}${o.co?" · "+o.co+" cash out":""} · παίχτηκαν ${nl(o.st.toFixed(2))}μ · ${n2(o.pl)}μ (${EUR(o.pl)}) · ROI ${pc(o.roi)}`):dd(k)+" · χωρίς δελτία"}"><rect x="${x}" y="${yy}" width="${C}" height="${C}" rx="4" fill="${fill}" opacity="${o?a.toFixed(2):1}"/>
+  <text x="${x+5}" y="${yy+14}" font-size="11" fill="var(--ink)">${d}</text>${o?`<text x="${x+C/2}" y="${yy+C-8}" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="middle">${(o.pl>=0?"+":"−")+Math.abs(o.pl).toFixed(1).replace(".",",")}</text>`:""}</g>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" style="max-width:${W}px">${g}</svg>`}
+function money(){const S=settled().filter(t=>t.res!=="Επιστροφή");if(!S.length){$("#app").innerHTML='<div class="empty">Δεν υπάρχουν ακόμα κλεισμένα δελτία.</div>';return}
+ const A=mAgg(S),open=T.filter(t=>t.res==="open"),ou=open.reduce((a,t)=>a+t.u,0),opot=open.reduce((a,t)=>a+t.u*(t.o||0),0);
+ // ανά μέρα / μήνα
+ const D={};S.forEach(t=>(D[t.d]=D[t.d]||[]).push(t));const days=Object.keys(D).sort(),DA={};days.forEach(d=>DA[d]=mAgg(D[d]));
+ const Mo={};S.forEach(t=>(Mo[t.d.slice(0,7)]=Mo[t.d.slice(0,7)]||[]).push(t));const months=Object.keys(Mo).sort();if(!MSEL||!Mo[MSEL])MSEL=months[months.length-1];
+ const pdays=days.filter(d=>DA[d].pl>0).length;let cum=0;const cumD=days.map(d=>cum+=DA[d].pl);
+ let pk=0,mdd=0,c2=0;S.forEach(t=>{c2+=t.pl;pk=Math.max(pk,c2);mdd=Math.min(mdd,c2-pk)});
+ let sw=0,sl=0,cw=0,cl=0;S.filter(t=>t.res!=="Cash out").forEach(t=>{if(t.res==="Κέρδος"){cw++;cl=0}else{cl++;cw=0}sw=Math.max(sw,cw);sl=Math.max(sl,cl)});
+ const be=1/A.ao,hit=(A.w)/(A.w+A.l||1);
+ const bestD=days.reduce((a,d)=>DA[d].pl>DA[a].pl?d:a,days[0]),worstD=days.reduce((a,d)=>DA[d].pl<DA[a].pl?d:a,days[0]);
+ const wins=S.filter(t=>t.pl>0).reduce((a,t)=>a+t.pl,0),loss=-S.filter(t=>t.pl<0).reduce((a,t)=>a+t.pl,0);
+ // αξία (CLV) έναντι τύχης
+ const CV=S.filter(t=>t.clv!=null),ev=CV.reduce((a,t)=>a+t.u*t.clv,0),act=CV.reduce((a,t)=>a+t.pl,0),sd=Math.sqrt(CV.reduce((a,t)=>a+t.u*t.u*Math.max(0,(t.o||1)-1),0));
+ // cash out
+ const CO=S.filter(t=>t.res==="Cash out"),cost=CO.reduce((a,t)=>a+t.u,0),got=CO.reduce((a,t)=>a+t.u+t.pl,0),H_=CO.filter(t=>t.hr&&t.hp!=null),hold=H_.reduce((a,t)=>a+t.hp,0),gotH=H_.reduce((a,t)=>a+t.u+t.pl,0);
+ const tile=(k,v,s,cls,tip)=>`<div data-tip="${esc(tip||"")}"><span class="k">${k}</span><b class="${cls||""}">${v}</b><span>${s||""}</span></div>`;
+ const brk=(title,sub,keyf,order)=>{const G={};S.forEach(t=>{const k=keyf(t);if(k==null)return;(G[k]=G[k]||[]).push(t)});const ks=order?order.filter(k=>G[k]):Object.keys(G).sort((a,b)=>G[b].length-G[a].length);
+  const mxs=Math.max(...ks.map(k=>mAgg(G[k]).st));
+  return `<div><h3 class="h3">${title}</h3><p class="sub">${sub}</p><div class="panel tw"><table><tr><th class="l"></th><th>Δελτ.</th><th data-tip="Ποσό που παίχτηκε, σε μονάδες (1μ = 10€)">Παίχτηκαν</th><th data-tip="Μέση απόδοση, σταθμισμένη με το ποντάρισμα">Μ. απόδ.</th><th data-tip="Καθαρό κέρδος/ζημιά σε μονάδες">Κέρδος</th><th>ROI</th></tr>${ks.map(k=>{const o=mAgg(G[k]);return `<tr><td class="l">${esc(k)}<span class="sh" style="width:${(100*o.st/mxs).toFixed(0)}%"></span></td><td>${o.n}</td><td>${nl(o.st.toFixed(1))}</td><td>${od(o.ao)}</td><td class="${o.pl>=0?"w":"ls"}">${n2(o.pl)}</td><td class="${o.pl>=0?"w":"ls"}">${pc(o.roi)}</td></tr>`}).join("")}</table></div></div>`};
+ const kind=t=>t.legs.length===1?(t.bb?"Bet builder":"Μονό"):t.bb?"Bet builder / παρολί":t.legs.length===2?"Διπλό":"Τριπλό και πάνω";
+ const ob=t=>{const o=t.o||1;return o<1.6?"κάτω από 1,60":o<1.8?"1,60 – 1,79":o<2?"1,80 – 1,99":o<2.5?"2,00 – 2,49":o<4?"2,50 – 3,99":"4,00 και πάνω"};
+ const sb=t=>t.u<=0.35?"μικρό (έως 3,5€)":t.u<0.8?"μισή – 2/3 μονάδα":t.u<=1.05?"1 μονάδα (10€)":"πάνω από 1 μονάδα";
+ const hr=t=>{const m=/(\d\d):(\d\d)/.exec(t.tm||"");if(!m)return null;const h=+m[1];return h<12?"πρωί (έως 12:00)":h<17?"μεσημέρι (12–17)":h<21?"απόγευμα (17–21)":"βράδυ – νύχτα (21+)"};
+ const wd=t=>WD[new Date(t.d+"T12:00:00Z").getUTCDay()];
+ const mrows=months.map(m=>{const o=mAgg(Mo[m]);return {k:m,v:o.pl,o}});
+ const ms=MSEL,MD={};Mo[ms].forEach(t=>(MD[t.d]=MD[t.d]||[]).push(t));Object.keys(MD).forEach(d=>MD[d]=mAgg(MD[d]));const mo=mAgg(Mo[ms]);
+ $("#app").innerHTML=`<p class="lede">Τα <b>χρήματα</b> πίσω από τα δελτία: πόσα παίζονται, πόσα επιστρέφουν, πού βγαίνει το κέρδος και πού χάνεται. Όλα με τα cash out μέσα· τα άκυρα δεν μετράνε.</p>
+ <div class="proof kpi">${tile("Παίχτηκαν",nl(A.st.toFixed(1))+"μ",`${EU(A.st)} σε ${A.n} δελτία`,"","Συνολικό ποσό που μπήκε σε κλεισμένα δελτία (1 μονάδα = 10€)")}
+ ${tile("Επέστρεψαν",nl(A.ret.toFixed(1))+"μ",EU(A.ret)+" πίσω","","Ό,τι πληρώθηκε από τις στοιχηματικές: κέρδη, cash out")}
+ ${tile("Καθαρό κέρδος",n2(A.pl)+"μ",EUR(A.pl),A.pl>=0?"w":"ls","Επιστροφές − ποντάρισμα")}
+ ${tile("ROI",pc(A.roi),`ανά 1€ που παίζεται`,A.pl>=0?"w":"ls","Κέρδος ÷ ποντάρισμα")}
+ ${tile("Μέση απόδοση",od(A.ao),`νεκρό σημείο ${Math.round(100*be)}% · πετυχαίνω ${Math.round(100*hit)}%`,"","Μέση απόδοση σταθμισμένη με το ποντάρισμα. Νεκρό σημείο = πόσα δελτία πρέπει να κερδίζονται για να βγαίνει μηδέν (1 ÷ απόδοση)· δίπλα το πραγματικό ποσοστό (χωρίς cash out).")}
+ ${tile("Μέσο ποντάρισμα",nl(( A.st/A.n).toFixed(2))+"μ",`${(10*A.st/A.n).toFixed(2).replace(".",",")}€ ανά δελτίο`,"","Ποσό ανά δελτίο")}
+ ${tile("Κερδοφόρες βραδιές",`${pdays}/${days.length}`,`${Math.round(100*pdays/days.length)}% των βραδιών`,"","Βραδιές με θετικό αποτέλεσμα")}
+ ${tile("Μέγιστη πτώση",n2(mdd)+"μ",`${EUR(mdd)} από κορυφή`,"ls","Max drawdown: η μεγαλύτερη απόσταση από την προηγούμενη κορυφή του σωρευτικού κέρδους, δελτίο προς δελτίο")}</div>
+ ${open.length?`<p class="sub" style="margin-top:10px">Ανοιχτά τώρα: ${open.length} δελτία, ${nl(ou.toFixed(1))}μ (${EU(ou)}) στο παιχνίδι, μέγιστη επιστροφή ${nl(opot.toFixed(1))}μ.</p>`:""}
+ <h2 class="mt">Ανά μήνα</h2><p class="sub">Καθαρό κέρδος κάθε μήνα σε μονάδες · πέρασε από πάνω για λεπτομέρειες</p>
+ <div class="panel chart">${barSVG(mrows,{H:220,lab:r=>MON[+r.k.slice(5)-1]+" "+r.k.slice(2,4),tip:r=>`${MONL[+r.k.slice(5)-1]} ${r.k.slice(0,4)} · ${r.o.n} δελτία · παίχτηκαν ${nl(r.o.st.toFixed(1))}μ · ${n2(r.o.pl)}μ (${EUR(r.o.pl)}) · ROI ${pc(r.o.roi)}`})}</div>
+ <div class="panel tw" style="margin-top:10px"><table><tr><th class="l">Μήνας</th><th>Δελτ.</th><th>Κ–Χ</th><th data-tip="Cash out">CO</th><th>Παίχτηκαν</th><th>Επέστρεψαν</th><th>Κέρδος</th><th>€</th><th>ROI</th></tr>${mrows.slice().reverse().map(r=>`<tr><td class="l">${MONL[+r.k.slice(5)-1]} ${r.k.slice(0,4)}</td><td>${r.o.n}</td><td>${r.o.w}–${r.o.l}</td><td>${r.o.co}</td><td>${nl(r.o.st.toFixed(1))}μ</td><td>${nl(r.o.ret.toFixed(1))}μ</td><td class="${r.v>=0?"w":"ls"}">${n2(r.v)}μ</td><td class="${r.v>=0?"w":"ls"}">${EUR(r.v)}</td><td class="${r.v>=0?"w":"ls"}">${pc(r.o.roi)}</td></tr>`).join("")}<tr class="tot"><td class="l">Σύνολο</td><td>${A.n}</td><td>${A.w}–${A.l}</td><td>${A.co}</td><td>${nl(A.st.toFixed(1))}μ</td><td>${nl(A.ret.toFixed(1))}μ</td><td class="${A.pl>=0?"w":"ls"}">${n2(A.pl)}μ</td><td class="${A.pl>=0?"w":"ls"}">${EUR(A.pl)}</td><td class="${A.pl>=0?"w":"ls"}">${pc(A.roi)}</td></tr></table></div>
+ <h2 class="mt">Ανά μέρα</h2><p class="sub">Κάθε βραδιά (ημερομηνία ΗΠΑ) · πράσινο κέρδος, κόκκινο ζημιά, πιο έντονο = μεγαλύτερο ποσό</p>
+ <div class="chips">${months.map(m=>`<button data-ms="${m}" class="${m===ms?"on":""}">${MON[+m.slice(5)-1]} ${m.slice(0,4)}</button>`).join("")}</div>
+ <div class="cal2"><div class="panel">${calSVG(ms,MD)}</div><div class="panel calside"><div class="k">${MONL[+ms.slice(5)-1]} ${ms.slice(0,4)}</div><b class="${mo.pl>=0?"w":"ls"}">${n2(mo.pl)}μ</b><span>${EUR(mo.pl)} · ROI ${pc(mo.roi)}</span>
+  <ul><li>${Object.keys(MD).length} βραδιές με δελτία, ${Object.values(MD).filter(o=>o.pl>0).length} κερδοφόρες</li><li>${mo.n} δελτία · ${nl(mo.st.toFixed(1))}μ παίχτηκαν</li><li>Καλύτερη: ${(()=>{const k=Object.keys(MD).reduce((a,d)=>MD[d].pl>MD[a].pl?d:a);return dd(k)+" "+n2(MD[k].pl)+"μ"})()}</li><li>Χειρότερη: ${(()=>{const k=Object.keys(MD).reduce((a,d)=>MD[d].pl<MD[a].pl?d:a);return dd(k)+" "+n2(MD[k].pl)+"μ"})()}</li></ul></div></div>
+ <div class="panel chart" style="margin-top:12px">${barSVG(days.map(d=>({k:d,v:DA[d].pl,o:DA[d]})),{H:200,lab:r=>dd(r.k),tick:(i,n)=>i%Math.ceil(n/12)===0,tip:r=>`${dd(r.k)} · ${r.o.n} δελτία · ${r.o.w}–${r.o.l} · ${n2(r.v)}μ (${EUR(r.v)})`})}</div>
+ <h2 class="mt">Σωρευτικά και πτώσεις</h2><p class="sub">Η γραμμή είναι το σωρευτικό κέρδος ανά βραδιά· η σκιά δείχνει πόσο απέχει κάθε στιγμή από την προηγούμενη κορυφή</p>
+ <div class="panel chart">${lineSVG(cumD,{H:220,dates:days})}</div>
+ <div class="proof kpi" style="margin-top:12px">${tile("Καλύτερη βραδιά",n2(DA[bestD].pl)+"μ",dd(bestD)+" · "+EUR(DA[bestD].pl),"w")}${tile("Χειρότερη βραδιά",n2(DA[worstD].pl)+"μ",dd(worstD)+" · "+EUR(DA[worstD].pl),"ls")}${tile("Σερί",`${sw} / ${sl}`,"μεγαλύτερο σερί κερδών / ηττών","","Συνεχόμενα κερδισμένα / χαμένα δελτία (χωρίς cash out)")}${tile("Κέρδη ÷ ζημιές",od(wins/Math.max(1e-6,loss)),`${nl(wins.toFixed(1))}μ κερδισμένα, ${nl(loss.toFixed(1))}μ χαμένα`,"","Profit factor: σύνολο κερδών ÷ σύνολο ζημιών. Πάνω από 1 = κερδοφόρο.")}</div>
+ <h2 class="mt">Αξία ή τύχη;</h2><p class="sub">Το CLV λέει πόσο καλύτερη τιμή πήρα από την τελική αγορά· άρα και πόσο «έπρεπε» να βγάλω</p>
+ <div class="proof kpi">${tile("Αναμενόμενο κέρδος",n2(ev)+"μ",`από το CLV σε ${CV.length} δελτία`,ev>=0?"w":"ls","Σ ποντάρισμα × CLV: το κέρδος που αντιστοιχεί στην τιμή που πήρα, αν η τελική αγορά ήταν σωστή")}${tile("Πραγματικό κέρδος",n2(act)+"μ","στα ίδια δελτία",act>=0?"w":"ls")}${tile("Διαφορά",n2(act-ev)+"μ",`≈ ${nl(((act-ev)/Math.max(1e-6,sd)).toFixed(1))} τυπικές αποκλίσεις`,"","Πραγματικό − αναμενόμενο. Μέσα σε ±2 τυπικές αποκλίσεις = φυσιολογική διακύμανση· μεγάλο θετικό = τύχη υπέρ, μεγάλο αρνητικό = τύχη κατά.")}${tile("Διακύμανση",`±${nl(sd.toFixed(1))}μ`,"μία τυπική απόκλιση στο σύνολο","","Πόσο «παίζει» λογικά το αποτέλεσμα από την τύχη, για αυτά τα δελτία και αυτές τις αποδόσεις")}</div>
+ <h2 class="mt">Cash out</h2><p class="sub">${CO.length} δελτία κλείστηκαν νωρίτερα</p>
+ <div class="proof kpi">${tile("Παίχτηκαν",nl(cost.toFixed(1))+"μ",`${CO.length} δελτία`)}${tile("Πήρα πίσω",nl(got.toFixed(1))+"μ",EUR(got-cost)+" καθαρά",got>=cost?"w":"ls")}${tile("Αν τα κρατούσα",nl(hold.toFixed(1))+"μ",`σε ${H_.length} που κρίθηκαν`,"","Τι θα πλήρωναν τα ίδια δελτία αν δεν είχε γίνει cash out")}${tile("Απόφαση",n2(gotH-hold)+"μ",gotH>=hold?"το cash out βγήκε κερδισμένο":"κόστισε σε σχέση με το κράτημα",gotH>=hold?"w":"ls","Cash out που εισπράχθηκε − ό,τι θα πλήρωνε το δελτίο αν το κρατούσα")}</div>
+ <h2 class="mt">Πού βγαίνουν τα λεφτά</h2>
+ <div class="grid2">${brk("Είδος δελτίου","Μονά, διπλά, bet builder",kind)}${brk("Εύρος απόδοσης","Απόδοση δελτίου",ob,["κάτω από 1,60","1,60 – 1,79","1,80 – 1,99","2,00 – 2,49","2,50 – 3,99","4,00 και πάνω"])}
+ ${brk("Μέγεθος πονταρίσματος","Πόσο έπαιξα στο δελτίο",sb,["μικρό (έως 3,5€)","μισή – 2/3 μονάδα","1 μονάδα (10€)","πάνω από 1 μονάδα"])}${brk("Στοιχηματική","Όπου παίχτηκε το δελτίο",t=>t.b||null)}
+ ${brk("Ώρα τοποθέτησης","Ώρα Ελλάδας",hr,["πρωί (έως 12:00)","μεσημέρι (12–17)","απόγευμα (17–21)","βράδυ – νύχτα (21+)"])}${brk("Μέρα (βραδιά ΗΠΑ)","Η μέρα του αγώνα",wd,["Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο","Κυριακή"])}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ms]");if(b){MSEL=b.dataset.ms;const y=scrollY;money();scrollTo(0,y)}});
 </script>
