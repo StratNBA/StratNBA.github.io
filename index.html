@@ -104,6 +104,24 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .cal2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.cal2 svg{width:100%;height:auto;display:block}
 .calside .k{font-size:13.5px;color:var(--mut)}.calside b{display:block;font:700 34px/1.1 "Fira Sans Condensed",sans-serif}.calside b.w{color:var(--win)}.calside b.ls{color:var(--loss)}.calside span{color:var(--mut);font-size:14px}.calside ul{margin:12px 0 0;padding-left:18px;font-size:15px}
 @media (max-width:720px){.chart{overflow-x:auto}.chart svg{min-width:640px}.grid2,.cal2{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:23px}}
+
+.nt{margin:0 0 22px}.nt .nh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding:0 0 5px;margin:0 0 10px}
+.nt h3{margin:0;font:700 19px "Fira Sans Condensed",sans-serif}.ns{color:var(--mut);font-size:14.5px;font-variant-numeric:tabular-nums}.ns b{font-family:"Fira Sans Condensed",sans-serif}
+.eu{color:var(--mut);font-size:13px;margin-left:5px;font-variant-numeric:tabular-nums}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.bt{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--rule);padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.bt.rW{border-left-color:var(--win)}.bt.rL{border-left-color:var(--loss)}.bt.rP{border-left-color:var(--acc)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px}.bk{font:600 14px "Fira Sans Condensed",sans-serif;letter-spacing:.02em;color:var(--mut)}
+.bl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;line-height:1.35}
+.bl li{min-width:0;overflow-wrap:anywhere}.bl li.m{padding-left:16px;position:relative}.bl li.m .dot{position:absolute;left:0;top:.42em}
+.bl b{font-weight:700}.mkt{color:var(--ink)}.lo{color:var(--mut);font-size:14px}.got{color:var(--mut);font-size:13.5px;white-space:nowrap}
+.bl li.m.l b,.bl li.m.l .mkt{color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rule);flex:none}.dot.w{background:var(--win)}.dot.l{background:var(--loss)}.dot.v{background:transparent;border:2px solid var(--mut);width:9px;height:9px;box-sizing:border-box}.dot.p{background:var(--acc)}
+.bf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:6px;font-size:14px;font-variant-numeric:tabular-nums}
+.bm{color:var(--mut)}.bn{white-space:nowrap}.bn b{font:700 16px "Fira Sans Condensed",sans-serif}
+.tag{border-radius:2px;letter-spacing:.02em}
+.lgd{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--mut);font-size:13.5px;margin:-4px 0 16px}.lgd span{display:inline-flex;align-items:center;gap:5px}.lgn{flex-basis:100%}
+@media (min-width:721px){.lgn{flex-basis:auto}}
 </style>
 <header><div class="in bar"><a class="logo" href="#method" style="color:inherit;text-decoration:none">Strat<i>NBA</i></a>
 <nav class="nav"><a href="#method" data-v="method">Μέθοδος</a><a href="#today" data-v="today">Σήμερα</a><a href="#stats" data-v="stats">Απόδοση</a><a href="#money" data-v="money">Ταμείο</a><a href="#history" data-v="history">Ιστορικό</a></nav></div></header>
@@ -237,12 +255,27 @@ function stats(){const S=settled();let c=0;const R=S.filter(t=>t.res!=="Επισ
  <div><h2>Μονά ανά αγορά</h2><div class="panel tw"><table><tr><th class="l">Αγορά</th><th>Δελτ.</th><th data-tip="Κερδισμένα–χαμένα δελτία">Κ–Χ</th><th data-tip="Κέρδος/ζημιά σε μονάδες (1 μονάδα = 10€)">Μον.</th><th data-tip="Κέρδος ÷ ποσό που παίχτηκε">ROI</th></tr>${Object.entries(bm).sort((a,b)=>b[1].n-a[1].n).filter(([m,o])=>o.n>=3).map(([m,o])=>row(m,o)).join("")}</table></div></div></div>`}
 const BIG=t=>t.pl!=null&&(t.pl>=1.5||(t.legs.length===1&&t.res==="Κέρδος"&&t.o>=2.2&&t.u>=0.9));
 function history(){const F=[["all","Όλα"],["big","Μεγαλύτερα ταμεία"],["single","Μονά"],["multi","Παρολί"],["open","Ανοιχτά"]];
- const L=T.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).filter(t=>FL==="all"||(FL==="single"&&t.legs.length===1)||(FL==="multi"&&t.legs.length>1)||(FL==="open"&&t.res==="open")||(FL==="big"&&BIG(t)));if(FL==="big")L.sort((a,b)=>b.pl-a.pl);
- const tg={"Κέρδος":["W","Κ"],"Χάσιμο":["L","Χ"],"Cash out":["C","CO"],"Επιστροφή":["V","—"],"open":["P","…"]};
- const mk={w:"✓",l:"✗",v:"○",p:"·",o:"·"};
- $("#app").innerHTML=`<h2>Ιστορικό</h2><p class="sub">${FL==="big"?"Δελτία με καθαρό κέρδος 15€ και πάνω, και κερδισμένα μονά σε απόδοση 2,20+ με ολόκληρη μονάδα":"Όλα τα δελτία, και τα χαμένα"}</p><div class="chips">${F.map(([k,l])=>`<button data-f="${k}" class="${FL===k?"on":""}">${l}</button>`).join("")}</div>
- <div class="panel tw"><table><tr><th class="l">Βρ.</th><th class="l">Επιλογές</th><th>Απόδ.</th><th data-tip="Κέρδος/ζημιά σε μονάδες (1 μονάδα = 10€)">Μον.</th><th></th><th>±</th></tr>${L.slice(0,SHOW).map(t=>{const g=tg[t.res]||["V",t.res];return `<tr><td class="l">${dd(t.d)}</td><td class="lg">${t.legs.map(x=>`<span><span class="mark ${x.r==="w"?"w":x.r==="l"?"ls":""}">${mk[x.r]||"·"}</span>${x.p} <em>${MK[x.m]||x.m} ${x.s}${x.a!=null&&x.a!==""?" · "+x.a:""}</em></span>`).join("")}</td><td>${od(t.o)}</td><td>${nl(t.u.toFixed(2))}</td><td><span class="tag ${g[0]}" data-tip="${TT[g[0]]||""}">${g[1]}</span></td><td class="${t.pl>0?"w":t.pl<0?"ls":""}">${t.res==="open"?"":n2(t.pl)}</td></tr>`}).join("")}</table>
- ${L.length>SHOW?`<button class="more" id="morer">Περισσότερα</button>`:""}</div>`}
+ const L=T.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.tm||"")>(a.tm||"")?1:-1).filter(t=>FL==="all"||(FL==="single"&&t.legs.length===1)||(FL==="multi"&&t.legs.length>1)||(FL==="open"&&t.res==="open")||(FL==="big"&&BIG(t)));if(FL==="big")L.sort((a,b)=>b.pl-a.pl);
+ const RS={"Κέρδος":["W","Κέρδος"],"Χάσιμο":["L","Χάσιμο"],"Cash out":["C","Cash out"],"Επιστροφή":["V","Άκυρο"],"open":["P","Ανοιχτό"]};
+ const GD=["Κυρ","Δευ","Τρί","Τετ","Πέμ","Παρ","Σάβ"],GM=["Ιαν","Φεβ","Μαρ","Απρ","Μαΐ","Ιουν","Ιουλ","Αυγ","Σεπ","Οκτ","Νοε","Δεκ"];
+ const nd=s=>{const x=new Date(s+"T12:00:00");return GD[x.getDay()]+" "+x.getDate()+" "+GM[x.getMonth()]};
+ const U=v=>nl(String(+(+v).toFixed(2)))+(Math.abs(v-1)<1e-9?" μονάδα":" μον.");
+ const leg=(x,multi)=>{const st=x.r==="w"?"w":x.r==="l"?"l":x.r==="v"?"v":"p";const got=x.a!=null&&x.a!==""?`<span class="got" data-tip="Τι έβγαλε τελικά">έβγαλε ${x.a}</span>`:"";
+  return `<li class="${multi?"m "+st:""}">${multi?`<i class="dot ${st}" aria-label="${{w:"πέρασε",l:"δεν πέρασε",v:"άκυρο",p:"ανοιχτό"}[st]}"></i>`:""}<b>${x.p}</b> <span class="mkt">${MK[x.m]||x.m} ${x.s}</span>${multi&&x.o?` <span class="lo">@${od(x.o)}</span>`:""} ${got}</li>`};
+ const card=t=>{const g=RS[t.res]||["V",t.res];const multi=t.legs.length>1;const eur=t.res==="open"?"":`<span class="eu">${EUR(t.pl)}</span>`;
+  return `<article class="bt r${g[0]}"><div class="bh"><span class="bk">${multi?(t.k||t.legs.length+" επιλογές"):"Μονό"}${t.bb?" · bet builder":""}</span><span class="tag ${g[0]}" data-tip="${TT[g[0]]||""}">${g[1]}</span></div>
+  <ul class="bl">${t.legs.map(x=>leg(x,multi)).join("")}</ul>
+  <div class="bf"><span class="bm">${FL==="big"?nd(t.d)+" · ":""}${t.tm?`<span data-tip="Ώρα που παίχτηκε (Ελλάδα)">${t.tm.slice(6)}</span> · `:""}${t.b||""}</span>
+  <span class="bn"><span data-tip="Απόδοση δελτίου">@${od(t.o)}</span> · <span data-tip="Ποντάρισμα (1 μονάδα = 10€)">${U(t.u)}</span>${t.res==="open"?"":` → <b class="${t.pl>0?"w":t.pl<0?"ls":""}" data-tip="Καθαρό κέρδος/ζημιά σε μονάδες">${n2(t.pl)}</b>${eur}`}</span></div></article>`};
+ let body="";const sh=L.slice(0,SHOW);
+ if(FL==="big")body=`<div class="bg">${sh.map(card).join("")}</div>`;
+ else{const G=[];sh.forEach(t=>{if(!G.length||G[G.length-1][0]!==t.d)G.push([t.d,[]]);G[G.length-1][1].push(t)});
+  body=G.map(([d,x])=>{const all=L.filter(t=>t.d===d),st=all.filter(t=>t.res!=="open"),p=st.reduce((a,t)=>a+t.pl,0),w=st.filter(t=>t.res==="Κέρδος").length,l=st.filter(t=>t.res==="Χάσιμο").length;
+   return `<section class="nt"><div class="nh"><h3>${nd(d)}</h3><span class="ns">${all.length} ${all.length===1?"δελτίο":"δελτία"}${st.length?` · ${w}–${l}`:""}${st.length?` · <b class="${p>0?"w":p<0?"ls":""}">${n2(p)} μον.</b> <span class="eu">${EUR(p)}</span>`:""}</span></div><div class="bg">${x.map(card).join("")}</div></section>`}).join("")}
+ $("#app").innerHTML=`<h2>Ιστορικό</h2><p class="sub">${FL==="big"?"Δελτία με καθαρό κέρδος 15€ και πάνω, και κερδισμένα μονά σε απόδοση 2,20+ με ολόκληρη μονάδα":"Όλα τα δελτία ανά βραδιά NBA (ώρα ΗΠΑ), και τα χαμένα. 1 μονάδα = 10€."}</p><div class="chips">${F.map(([k,l])=>`<button data-f="${k}" class="${FL===k?"on":""}">${l}</button>`).join("")}</div>
+ <p class="lgd"><span><i class="dot w"></i>πέρασε</span><span><i class="dot l"></i>δεν πέρασε</span><span><i class="dot v"></i>άκυρο</span><span class="lgn">Στα παρολί, κάθε επιλογή έχει το δικό της σημάδι.</span></p>
+ ${L.length?body:`<div class="empty">Κανένα δελτίο σε αυτό το φίλτρο.</div>`}
+ ${L.length>SHOW?`<button class="more" id="morer">Περισσότερα (${L.length-SHOW} ακόμα)</button>`:""}`}
 function best(){const M={};settled().filter(t=>t.legs.length===1&&t.res!=="Επιστροφή").forEach(t=>{const g=t.legs[0];const sd=g.sd==="X+"?"Over":g.sd;[g.m,g.m+"|"+sd].forEach(k=>{const o=M[k]=M[k]||{n:0,u:0,pl:0,w:0,l:0};o.n++;o.u+=t.u;o.pl+=t.pl;o.w+=t.res==="Κέρδος";o.l+=t.res==="Χάσιμο"})});
  const lab=k=>{const [m,sd]=k.split("|");return (MK[m]||m).replace(/^./,c=>c.toUpperCase())+(sd?" "+sd:"")};
  const roi=k=>M[k]&&M[k].u?M[k].pl/M[k].u:null;const C=Object.entries(M).filter(([k,o])=>{if(o.n<12)return false;const [m,sd]=k.split("|");if(!sd)return !(roi(m+"|Over")<0||roi(m+"|Under")<0);const ot=roi(m+"|"+(sd==="Over"?"Under":"Over"));return ot!=null&&ot<0}).sort((a,b)=>b[1].pl/b[1].u-a[1].pl/a[1].u);const pick=[];C.forEach(e=>{if(pick.length<2&&!pick.some(p=>p[0].split("|")[0]===e[0].split("|")[0]))pick.push(e)});
